@@ -222,12 +222,19 @@ public final class GuiManager implements Listener {
             info.add("<gray>New blocks: </gray><white>" + q.newBlocks());
         }
         info.add("<gray>Territory after: <white>" + q.blocksAfter() + " blocks");
-        info.add("<gray>Upkeep rate: <white>"
-                + trim(cm.rateAfter(q)) + " hours/h");
+        info.add("<gray>Upkeep drains: <white>"
+                + trim(cm.rateAfter(q)) + " hours <gray>per real hour");
+        info.add("<gray>So <white>" + trim(q.hours()) + " hours <gray>of upkeep lasts about <white>"
+                + Util.trim(q.hours() / Math.max(0.01, cm.rateAfter(q)))
+                + " <gray>real hours");
         set(inv, h, 4, item(Material.GRASS_BLOCK, "<green>Your selection", info), null);
 
         List<String> price = new ArrayList<>();
+        // The price is proportional to area by design, so say what one chunk costs to make
+        // it obvious why a smaller selection is cheaper rather than looking like a bug.
         price.add("<gray>Price: <white>" + trim(q.hours()) + " hours <gray>of upkeep");
+        price.add("<gray>Per 16x16 (256 blocks): <white>"
+                + trim(plugin.pricing().priceHours(256)) + " hours");
         if (q.newBlocks() == 0) {
             price.add("<red>You already own all of this land.");
         } else {
@@ -382,7 +389,7 @@ public final class GuiManager implements Listener {
 
         if (mayPay(p, c)) {
             set(inv, h, 10, item(Material.DIAMOND, "<aqua>Pay upkeep",
-                    "<gray>Rate: <white>" + trim(cm.rate(c)) + " hours/h",
+                    "<gray>Drains: <white>" + trim(cm.rate(c)) + " hours <gray>per real hour",
                     "<gray>Add time to this territory.", "<yellow>Click to open"), "pay_menu");
         }
         if (mayAdmin(p, c)) {
@@ -423,7 +430,7 @@ public final class GuiManager implements Listener {
 
         set(inv, h, 4, item(Material.CLOCK, "<gold>" + cm.sizeLine(c),
                 "<gray>Status: " + cm.statusLine(c),
-                "<gray>Rate: <white>" + trim(mult) + " hours/h",
+                "<gray>Drains: <white>" + trim(mult) + " hours <gray>per real hour",
                 "<gray>Payment covers the whole territory.",
                 "<gray>Paying with: <white>"
                         + (choice == null ? "cheapest items first" : Util.pretty(choice))), null);
@@ -627,7 +634,8 @@ public final class GuiManager implements Listener {
         head.add("<gray>Size: <white>" + cm.sizeLine(c));
         head.add("<gray>Protections bought: <white>" + c.settings.purchasedPaidCount() + "<gray> of 4"
                 + " <gray>(<white>" + c.settings.activePaidCount() + " ON<gray>)");
-        head.add("<gray>Upkeep rate: <white>" + trim(cm.rate(c)) + " hours/h");
+        head.add("<gray>Upkeep drains: <white>" + trim(cm.rate(c))
+                + " hours <gray>per real hour");
         // Show the clock on this screen too, so a purchase visibly costs 24 hours.
         head.add("<gray>Upkeep left: <white>" + Util.duration(cm.remainingMs(c)));
         set(inv, h, 4, item(Material.PAPER, "<gold>Settings", head), null);

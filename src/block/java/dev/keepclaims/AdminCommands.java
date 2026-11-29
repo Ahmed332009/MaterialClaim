@@ -209,7 +209,8 @@ public final class AdminCommands {
         plugin.sendMini(p, "<gray>Status: " + cm().statusLine(c));
         if (!c.isServer()) {
             plugin.sendMini(p, "<gray>Upkeep rate: <white>" + Util.trim(cm().rate(c))
-                    + " hours/h <gray>| left: <white>" + Util.duration(cm().remainingMs(c)));
+                    + " hours <gray>per real hour | left: <white>"
+                    + Util.duration(cm().remainingMs(c)));
         }
         plugin.sendMini(p, "<gray>Trusted: <white>" + c.trusted.size()
                 + "<gray> | protections on: <white>" + c.settings.activePaidCount()

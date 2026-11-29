@@ -37,6 +37,15 @@ check-interval-minutes: 5
 claim-price:
   mode: flat
   # Price of one 16x16 chunk (= 256 blocks). Change this to change the whole economy.
+  #
+  # HOW THE PRICE SCALES (this is intended, not a bug):
+  #   price is strictly proportional to area. A 16x16 (256 block) claim costs 96 hours,
+  #   a 32x32 (1024 block) claim costs 384 hours, an 8x8 (64 block) claim costs 24 hours.
+  #
+  #   The upkeep CLOCK also scales with area, so the price always buys the same amount of
+  #   real time: 96 hours of upkeep lasts ~96 real hours on ANY size of claim. A bigger
+  #   claim simply drains faster. That is why the hours number moves when you select a
+  #   different size.
   per-chunk-hours: 96
   # Never charge less than this for a brand new claim, whatever the area.
   minimum-hours: 0
